@@ -1,6 +1,6 @@
 # WaterCutCascade
 
-**Capacity-Driven Critical Transitions and Cascading Production Curtailment in Interdependent Oil–Produced-Water Networks**
+**Volve-Calibrated Capacity-Driven Critical Transitions and Cascading Production Curtailment in Interdependent Oil–Produced-Water Networks**
 
 WaterCutCascade is a computational network-science study of how produced-water stress, reserve handling capacity, network topology, disruption, and rerouting interact to create cascading congestion and oil-production curtailment.
 
@@ -60,7 +60,7 @@ Oil production is then curtailed according to the fraction of each production no
 
 ## Notebook Workflow
 
-### 1. `01_Clean_Volve_Production.ipynb`
+### 1. `01_Clean_Volve_Production(1).ipynb`
 
 **Purpose:** Clean and validate the Volve daily production dataset.
 
@@ -98,7 +98,7 @@ data/volve_production_cleaning_quality_report.csv
 
 ---
 
-### 2. `02_Network_Construction.ipynb`
+### 2. `02_Network_Construction(1).ipynb`
 
 **Purpose:** Convert the cleaned Volve data into empirical production loads and construct the interdependent network.
 
@@ -142,7 +142,7 @@ graphs/interdependent_network_WS.graphml
 
 ---
 
-### 3. `03_Cascade_Dynamics.ipynb`
+### 3. `03_Cascade_Dynamics(1).ipynb`
 
 **Purpose:** Implement and validate the WaterCutCascade state-transition and load-redistribution engine.
 
@@ -274,7 +274,7 @@ These diagrams represent the actual implementation used by Notebook 03: external
 
 ---
 
-### 4. `04_Experiments_and_Analysis.ipynb`
+### 4. `04_Experiments_and_Analysis(1).ipynb`
 
 **Purpose:** Run the primary Monte Carlo experiments, quantify critical transitions, perform statistical tests, and generate publication figures.
 
@@ -362,7 +362,7 @@ figure7_critical_transition_susceptibility.png
 
 ---
 
-### 5. `05_Interpretation_Sensitivity_Assumptions.ipynb`
+### 5. `05_Interpretation_Sensitivity_Assumptions(1).ipynb`
 
 **Purpose:** Interpret the final experiments, audit numerical issues, test robustness, and formalize the modeling assumptions.
 
@@ -616,6 +616,12 @@ The cascade state-transition loop is implemented explicitly in Python and includ
 The workflow is designed around the publicly released **Equinor Volve production dataset**. The raw production file is expected locally under the `data/` directory unless the input path in Notebook 01 is changed.
 
 Volve is used only for empirical load calibration. The synthetic network should not be interpreted as a reconstruction of the real Volve produced-water infrastructure.
+
+---
+
+## Citation
+
+If this repository accompanies the research manuscript, cite the associated WaterCutCascade paper. A BibTeX entry can be added here once the final publication or repository citation information is available.
 
 ---
 

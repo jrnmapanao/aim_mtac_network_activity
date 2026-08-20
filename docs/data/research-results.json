@@ -1,0 +1,1172 @@
+{
+  "metadata": {
+    "title": "WaterCutCascade",
+    "paper_scale": {
+      "n_production": 1000,
+      "n_water": 250,
+      "mean_degree": 6
+    },
+    "monte_carlo_repetitions": 30,
+    "default_parameters": {
+      "alpha": 0.5,
+      "lambda_w": 1.5,
+      "rerouting_r": 0.5,
+      "failure_fraction": 0.02,
+      "attack": "random"
+    },
+    "note": "Paper-grade values are extracted from executed notebook outputs. Browser simulations are reduced-scale interactive demonstrations of the same state-transition logic."
+  },
+  "calibration": {
+    "daily_clean_rows": 8006,
+    "monthly_observations": 298,
+    "unique_wells": 6,
+    "months": 104,
+    "mean_monthly_oil": 33654.93443,
+    "mean_monthly_water": 51406.411141,
+    "mean_monthly_water_cut": 0.540841,
+    "median_monthly_water_cut": 0.643911
+  },
+  "network_metrics": [
+    {
+      "nodes": 250,
+      "edges": 738,
+      "average_degree": 5.904,
+      "max_degree": 12,
+      "density": 0.023711,
+      "average_clustering": 0.02261,
+      "average_shortest_path": 3.301076,
+      "connected": true
+    },
+    {
+      "nodes": 250,
+      "edges": 741,
+      "average_degree": 5.928,
+      "max_degree": 45,
+      "density": 0.023807,
+      "average_clustering": 0.086313,
+      "average_shortest_path": 2.944032,
+      "connected": true
+    },
+    {
+      "nodes": 250,
+      "edges": 750,
+      "average_degree": 6.0,
+      "max_degree": 8,
+      "density": 0.024096,
+      "average_clustering": 0.455876,
+      "average_shortest_path": 4.786056,
+      "connected": true
+    }
+  ],
+  "experiment1_oil_loss": [
+    {
+      "TOPOLOGY": "BA",
+      "LAMBDA_W": 0.5,
+      "MEAN_OIL_LOSS_PERCENT": 1.042332
+    },
+    {
+      "TOPOLOGY": "BA",
+      "LAMBDA_W": 1.0,
+      "MEAN_OIL_LOSS_PERCENT": 1.042711
+    },
+    {
+      "TOPOLOGY": "BA",
+      "LAMBDA_W": 1.5,
+      "MEAN_OIL_LOSS_PERCENT": 2.075307
+    },
+    {
+      "TOPOLOGY": "BA",
+      "LAMBDA_W": 2.0,
+      "MEAN_OIL_LOSS_PERCENT": 26.017571
+    },
+    {
+      "TOPOLOGY": "BA",
+      "LAMBDA_W": 2.5,
+      "MEAN_OIL_LOSS_PERCENT": 40.190985
+    },
+    {
+      "TOPOLOGY": "BA",
+      "LAMBDA_W": 3.0,
+      "MEAN_OIL_LOSS_PERCENT": 49.730036
+    },
+    {
+      "TOPOLOGY": "ER",
+      "LAMBDA_W": 0.5,
+      "MEAN_OIL_LOSS_PERCENT": 1.042332
+    },
+    {
+      "TOPOLOGY": "ER",
+      "LAMBDA_W": 1.0,
+      "MEAN_OIL_LOSS_PERCENT": 1.042332
+    },
+    {
+      "TOPOLOGY": "ER",
+      "LAMBDA_W": 1.5,
+      "MEAN_OIL_LOSS_PERCENT": 2.081553
+    },
+    {
+      "TOPOLOGY": "ER",
+      "LAMBDA_W": 2.0,
+      "MEAN_OIL_LOSS_PERCENT": 26.024761
+    },
+    {
+      "TOPOLOGY": "ER",
+      "LAMBDA_W": 2.5,
+      "MEAN_OIL_LOSS_PERCENT": 40.251393
+    },
+    {
+      "TOPOLOGY": "ER",
+      "LAMBDA_W": 3.0,
+      "MEAN_OIL_LOSS_PERCENT": 49.736924
+    },
+    {
+      "TOPOLOGY": "WS",
+      "LAMBDA_W": 0.5,
+      "MEAN_OIL_LOSS_PERCENT": 1.042332
+    },
+    {
+      "TOPOLOGY": "WS",
+      "LAMBDA_W": 1.0,
+      "MEAN_OIL_LOSS_PERCENT": 1.042549
+    },
+    {
+      "TOPOLOGY": "WS",
+      "LAMBDA_W": 1.5,
+      "MEAN_OIL_LOSS_PERCENT": 2.084852
+    },
+    {
+      "TOPOLOGY": "WS",
+      "LAMBDA_W": 2.0,
+      "MEAN_OIL_LOSS_PERCENT": 26.105227
+    },
+    {
+      "TOPOLOGY": "WS",
+      "LAMBDA_W": 2.5,
+      "MEAN_OIL_LOSS_PERCENT": 40.325595
+    },
+    {
+      "TOPOLOGY": "WS",
+      "LAMBDA_W": 3.0,
+      "MEAN_OIL_LOSS_PERCENT": 49.764829
+    }
+  ],
+  "critical_transition": [
+    {
+      "TOPOLOGY": "BA",
+      "LAMBDA_CRITICAL_REFINED": 1.5,
+      "PEAK_SUSCEPTIBILITY": 0.20564,
+      "MEAN_CASCADE_SIZE_AT_PEAK": 0.2308,
+      "MEAN_OIL_LOSS_PERCENT_AT_PEAK": 2.075307
+    },
+    {
+      "TOPOLOGY": "ER",
+      "LAMBDA_CRITICAL_REFINED": 1.5,
+      "PEAK_SUSCEPTIBILITY": 0.184982,
+      "MEAN_CASCADE_SIZE_AT_PEAK": 0.231067,
+      "MEAN_OIL_LOSS_PERCENT_AT_PEAK": 2.081553
+    },
+    {
+      "TOPOLOGY": "WS",
+      "LAMBDA_CRITICAL_REFINED": 1.5,
+      "PEAK_SUSCEPTIBILITY": 0.1474,
+      "MEAN_CASCADE_SIZE_AT_PEAK": 0.226,
+      "MEAN_OIL_LOSS_PERCENT_AT_PEAK": 2.084852
+    }
+  ],
+  "topology_kruskal": [
+    {
+      "LAMBDA_W": 0.5,
+      "H_STATISTIC": 0.0,
+      "P_VALUE": 1.0,
+      "N_TOTAL": 90,
+      "N_GROUPS": 3,
+      "EPSILON_SQUARED": 0.0
+    },
+    {
+      "LAMBDA_W": 1.0,
+      "H_STATISTIC": 7.3e-05,
+      "P_VALUE": 0.999963,
+      "N_TOTAL": 90,
+      "N_GROUPS": 3,
+      "EPSILON_SQUARED": 0.0
+    },
+    {
+      "LAMBDA_W": 1.5,
+      "H_STATISTIC": 0.007131,
+      "P_VALUE": 0.996441,
+      "N_TOTAL": 90,
+      "N_GROUPS": 3,
+      "EPSILON_SQUARED": 0.0
+    },
+    {
+      "LAMBDA_W": 2.0,
+      "H_STATISTIC": 0.172308,
+      "P_VALUE": 0.917453,
+      "N_TOTAL": 90,
+      "N_GROUPS": 3,
+      "EPSILON_SQUARED": 0.0
+    },
+    {
+      "LAMBDA_W": 2.5,
+      "H_STATISTIC": 0.632479,
+      "P_VALUE": 0.728885,
+      "N_TOTAL": 90,
+      "N_GROUPS": 3,
+      "EPSILON_SQUARED": 0.0
+    },
+    {
+      "LAMBDA_W": 3.0,
+      "H_STATISTIC": 0.30359,
+      "P_VALUE": 0.859165,
+      "N_TOTAL": 90,
+      "N_GROUPS": 3,
+      "EPSILON_SQUARED": 0.0
+    }
+  ],
+  "rerouting_tests": [
+    {
+      "TOPOLOGY": "BA",
+      "LAMBDA_W": 0.5,
+      "N_PAIRED": 30,
+      "MEAN_LOSS_R_0_5": 1.042332,
+      "MEAN_LOSS_R_1_0": 0.0,
+      "MEAN_AGGRESSIVE_MINUS_BALANCED": -1.042332,
+      "WILCOXON_STATISTIC": 0.0,
+      "P_VALUE": 1.9e-09,
+      "PARADOX_DIRECTION": false
+    },
+    {
+      "TOPOLOGY": "BA",
+      "LAMBDA_W": 1.0,
+      "N_PAIRED": 30,
+      "MEAN_LOSS_R_0_5": 1.042711,
+      "MEAN_LOSS_R_1_0": 0.0,
+      "MEAN_AGGRESSIVE_MINUS_BALANCED": -1.042711,
+      "WILCOXON_STATISTIC": 0.0,
+      "P_VALUE": 1.9e-09,
+      "PARADOX_DIRECTION": false
+    },
+    {
+      "TOPOLOGY": "BA",
+      "LAMBDA_W": 1.5,
+      "N_PAIRED": 30,
+      "MEAN_LOSS_R_0_5": 2.075307,
+      "MEAN_LOSS_R_1_0": 2.060776,
+      "MEAN_AGGRESSIVE_MINUS_BALANCED": -0.01453,
+      "WILCOXON_STATISTIC": 189.0,
+      "P_VALUE": 0.3817984,
+      "PARADOX_DIRECTION": false
+    },
+    {
+      "TOPOLOGY": "BA",
+      "LAMBDA_W": 2.0,
+      "N_PAIRED": 30,
+      "MEAN_LOSS_R_0_5": 26.017571,
+      "MEAN_LOSS_R_1_0": 26.10934,
+      "MEAN_AGGRESSIVE_MINUS_BALANCED": 0.091766,
+      "WILCOXON_STATISTIC": 171.0,
+      "P_VALUE": 0.2129329,
+      "PARADOX_DIRECTION": true
+    },
+    {
+      "TOPOLOGY": "BA",
+      "LAMBDA_W": 2.5,
+      "N_PAIRED": 30,
+      "MEAN_LOSS_R_0_5": 40.190985,
+      "MEAN_LOSS_R_1_0": 40.17037,
+      "MEAN_AGGRESSIVE_MINUS_BALANCED": -0.020618,
+      "WILCOXON_STATISTIC": 224.0,
+      "P_VALUE": 0.8712078,
+      "PARADOX_DIRECTION": false
+    },
+    {
+      "TOPOLOGY": "BA",
+      "LAMBDA_W": 3.0,
+      "N_PAIRED": 30,
+      "MEAN_LOSS_R_0_5": 49.730036,
+      "MEAN_LOSS_R_1_0": 49.73283,
+      "MEAN_AGGRESSIVE_MINUS_BALANCED": 0.002793,
+      "WILCOXON_STATISTIC": 206.0,
+      "P_VALUE": 0.5978078,
+      "PARADOX_DIRECTION": true
+    },
+    {
+      "TOPOLOGY": "ER",
+      "LAMBDA_W": 0.5,
+      "N_PAIRED": 30,
+      "MEAN_LOSS_R_0_5": 1.042332,
+      "MEAN_LOSS_R_1_0": 0.0,
+      "MEAN_AGGRESSIVE_MINUS_BALANCED": -1.042332,
+      "WILCOXON_STATISTIC": 0.0,
+      "P_VALUE": 1.9e-09,
+      "PARADOX_DIRECTION": false
+    },
+    {
+      "TOPOLOGY": "ER",
+      "LAMBDA_W": 1.0,
+      "N_PAIRED": 30,
+      "MEAN_LOSS_R_0_5": 1.042332,
+      "MEAN_LOSS_R_1_0": 0.0,
+      "MEAN_AGGRESSIVE_MINUS_BALANCED": -1.042332,
+      "WILCOXON_STATISTIC": 0.0,
+      "P_VALUE": 1.9e-09,
+      "PARADOX_DIRECTION": false
+    },
+    {
+      "TOPOLOGY": "ER",
+      "LAMBDA_W": 1.5,
+      "N_PAIRED": 30,
+      "MEAN_LOSS_R_0_5": 2.081553,
+      "MEAN_LOSS_R_1_0": 2.058255,
+      "MEAN_AGGRESSIVE_MINUS_BALANCED": -0.023298,
+      "WILCOXON_STATISTIC": 197.0,
+      "P_VALUE": 0.4771065,
+      "PARADOX_DIRECTION": false
+    },
+    {
+      "TOPOLOGY": "ER",
+      "LAMBDA_W": 2.0,
+      "N_PAIRED": 30,
+      "MEAN_LOSS_R_0_5": 26.024761,
+      "MEAN_LOSS_R_1_0": 25.97389,
+      "MEAN_AGGRESSIVE_MINUS_BALANCED": -0.05087,
+      "WILCOXON_STATISTIC": 202.0,
+      "P_VALUE": 0.5425279,
+      "PARADOX_DIRECTION": false
+    },
+    {
+      "TOPOLOGY": "ER",
+      "LAMBDA_W": 2.5,
+      "N_PAIRED": 30,
+      "MEAN_LOSS_R_0_5": 40.251393,
+      "MEAN_LOSS_R_1_0": 40.24878,
+      "MEAN_AGGRESSIVE_MINUS_BALANCED": -0.002617,
+      "WILCOXON_STATISTIC": 229.0,
+      "P_VALUE": 0.9515265,
+      "PARADOX_DIRECTION": false
+    },
+    {
+      "TOPOLOGY": "ER",
+      "LAMBDA_W": 3.0,
+      "N_PAIRED": 30,
+      "MEAN_LOSS_R_0_5": 49.736924,
+      "MEAN_LOSS_R_1_0": 49.72185,
+      "MEAN_AGGRESSIVE_MINUS_BALANCED": -0.015079,
+      "WILCOXON_STATISTIC": 190.0,
+      "P_VALUE": 0.3930502,
+      "PARADOX_DIRECTION": false
+    },
+    {
+      "TOPOLOGY": "WS",
+      "LAMBDA_W": 0.5,
+      "N_PAIRED": 30,
+      "MEAN_LOSS_R_0_5": 1.042332,
+      "MEAN_LOSS_R_1_0": 0.0,
+      "MEAN_AGGRESSIVE_MINUS_BALANCED": -1.042332,
+      "WILCOXON_STATISTIC": 0.0,
+      "P_VALUE": 1.9e-09,
+      "PARADOX_DIRECTION": false
+    },
+    {
+      "TOPOLOGY": "WS",
+      "LAMBDA_W": 1.0,
+      "N_PAIRED": 30,
+      "MEAN_LOSS_R_0_5": 1.042549,
+      "MEAN_LOSS_R_1_0": 0.0,
+      "MEAN_AGGRESSIVE_MINUS_BALANCED": -1.042549,
+      "WILCOXON_STATISTIC": 0.0,
+      "P_VALUE": 1.9e-09,
+      "PARADOX_DIRECTION": false
+    },
+    {
+      "TOPOLOGY": "WS",
+      "LAMBDA_W": 1.5,
+      "N_PAIRED": 30,
+      "MEAN_LOSS_R_0_5": 2.084852,
+      "MEAN_LOSS_R_1_0": 2.090266,
+      "MEAN_AGGRESSIVE_MINUS_BALANCED": 0.005414,
+      "WILCOXON_STATISTIC": 223.0,
+      "P_VALUE": 0.8552717,
+      "PARADOX_DIRECTION": true
+    },
+    {
+      "TOPOLOGY": "WS",
+      "LAMBDA_W": 2.0,
+      "N_PAIRED": 30,
+      "MEAN_LOSS_R_0_5": 26.105227,
+      "MEAN_LOSS_R_1_0": 26.09765,
+      "MEAN_AGGRESSIVE_MINUS_BALANCED": -0.007575,
+      "WILCOXON_STATISTIC": 218.0,
+      "P_VALUE": 0.7765688,
+      "PARADOX_DIRECTION": false
+    },
+    {
+      "TOPOLOGY": "WS",
+      "LAMBDA_W": 2.5,
+      "N_PAIRED": 30,
+      "MEAN_LOSS_R_0_5": 40.325595,
+      "MEAN_LOSS_R_1_0": 40.36417,
+      "MEAN_AGGRESSIVE_MINUS_BALANCED": 0.038575,
+      "WILCOXON_STATISTIC": 185.0,
+      "P_VALUE": 0.3387418,
+      "PARADOX_DIRECTION": true
+    },
+    {
+      "TOPOLOGY": "WS",
+      "LAMBDA_W": 3.0,
+      "N_PAIRED": 30,
+      "MEAN_LOSS_R_0_5": 49.764829,
+      "MEAN_LOSS_R_1_0": 49.77127,
+      "MEAN_AGGRESSIVE_MINUS_BALANCED": 0.006444,
+      "WILCOXON_STATISTIC": 205.0,
+      "P_VALUE": 0.5837571,
+      "PARADOX_DIRECTION": true
+    }
+  ],
+  "attack_ba": [
+    {
+      "TOPOLOGY": "BA",
+      "DISRUPTION_STRATEGY": "betweenness",
+      "CASCADE_DEPTH": 4.366667,
+      "CASCADE_SIZE": 0.288533,
+      "GCC_FRACTION": 0.693733,
+      "OIL_LOSS_PERCENT": 1.976876,
+      "UNHANDLED_WATER_PERCENT": 1.996402
+    },
+    {
+      "TOPOLOGY": "BA",
+      "DISRUPTION_STRATEGY": "degree",
+      "CASCADE_DEPTH": 4.366667,
+      "CASCADE_SIZE": 0.2888,
+      "GCC_FRACTION": 0.6932,
+      "OIL_LOSS_PERCENT": 1.978513,
+      "UNHANDLED_WATER_PERCENT": 1.983031
+    },
+    {
+      "TOPOLOGY": "BA",
+      "DISRUPTION_STRATEGY": "random",
+      "CASCADE_DEPTH": 4.033333,
+      "CASCADE_SIZE": 0.2308,
+      "GCC_FRACTION": 0.764,
+      "OIL_LOSS_PERCENT": 2.075307,
+      "UNHANDLED_WATER_PERCENT": 2.022004
+    }
+  ],
+  "validation": [
+    {
+      "CHECK": "Final mass balance",
+      "VALUE": 2.98e-08,
+      "PASSED": true
+    },
+    {
+      "CHECK": "Round mass balance",
+      "VALUE": 2.98e-08,
+      "PASSED": true
+    },
+    {
+      "CHECK": "All runs converged",
+      "VALUE": 0.9998264,
+      "PASSED": false
+    },
+    {
+      "CHECK": "OIL_LOSS_FRACTION in [0,1]",
+      "VALUE": null,
+      "PASSED": false
+    },
+    {
+      "CHECK": "UNHANDLED_WATER_FRACTION in [0,1]",
+      "VALUE": null,
+      "PASSED": true
+    },
+    {
+      "CHECK": "CASCADE_SIZE in [0,1]",
+      "VALUE": null,
+      "PASSED": true
+    },
+    {
+      "CHECK": "GCC_FRACTION in [0,1]",
+      "VALUE": null,
+      "PASSED": true
+    }
+  ],
+  "behavioral_checks": [
+    {
+      "TOPOLOGY": "ER",
+      "RHO_LAMBDA_VS_LOSS": 0.951861,
+      "P_LAMBDA_VS_LOSS": 2.45233e-93,
+      "EXPECTED_LAMBDA_DIRECTION": "positive",
+      "RHO_ALPHA_VS_LOSS": -0.301983,
+      "P_ALPHA_VS_LOSS": 1.968687e-20,
+      "EXPECTED_ALPHA_DIRECTION": "negative"
+    },
+    {
+      "TOPOLOGY": "BA",
+      "RHO_LAMBDA_VS_LOSS": 0.952455,
+      "P_LAMBDA_VS_LOSS": 8.335951e-94,
+      "EXPECTED_LAMBDA_DIRECTION": "positive",
+      "RHO_ALPHA_VS_LOSS": -0.304891,
+      "P_ALPHA_VS_LOSS": 8.147381e-21,
+      "EXPECTED_ALPHA_DIRECTION": "negative"
+    },
+    {
+      "TOPOLOGY": "WS",
+      "RHO_LAMBDA_VS_LOSS": 0.95546,
+      "P_LAMBDA_VS_LOSS": 2.853677e-96,
+      "EXPECTED_LAMBDA_DIRECTION": "positive",
+      "RHO_ALPHA_VS_LOSS": -0.301461,
+      "P_ALPHA_VS_LOSS": 2.303711e-20,
+      "EXPECTED_ALPHA_DIRECTION": "negative"
+    }
+  ],
+  "sensitivity": {
+    "initial_disruption": [
+      {
+        "TOPOLOGY": "BA",
+        "FAILURE_FRACTION": 0.01,
+        "N": 30,
+        "MEAN_OIL_LOSS_PERCENT": 0.887459,
+        "SD_OIL_LOSS_PERCENT": 0.325002,
+        "MEAN_CASCADE_SIZE": 0.2084,
+        "MEAN_UNHANDLED_WATER_PERCENT": 0.792082,
+        "MEAN_GCC_FRACTION": 0.787333,
+        "MEAN_CASCADE_DEPTH": 3.333333,
+        "CONVERGENCE_RATE": 1.0
+      },
+      {
+        "TOPOLOGY": "BA",
+        "FAILURE_FRACTION": 0.02,
+        "N": 30,
+        "MEAN_OIL_LOSS_PERCENT": 2.075307,
+        "SD_OIL_LOSS_PERCENT": 0.545267,
+        "MEAN_CASCADE_SIZE": 0.2308,
+        "MEAN_UNHANDLED_WATER_PERCENT": 2.022004,
+        "MEAN_GCC_FRACTION": 0.764,
+        "MEAN_CASCADE_DEPTH": 4.033333,
+        "CONVERGENCE_RATE": 1.0
+      },
+      {
+        "TOPOLOGY": "BA",
+        "FAILURE_FRACTION": 0.05,
+        "N": 30,
+        "MEAN_OIL_LOSS_PERCENT": 4.701376,
+        "SD_OIL_LOSS_PERCENT": 0.708797,
+        "MEAN_CASCADE_SIZE": 0.280133,
+        "MEAN_UNHANDLED_WATER_PERCENT": 4.787525,
+        "MEAN_GCC_FRACTION": 0.7132,
+        "MEAN_CASCADE_DEPTH": 4.566667,
+        "CONVERGENCE_RATE": 1.0
+      },
+      {
+        "TOPOLOGY": "ER",
+        "FAILURE_FRACTION": 0.01,
+        "N": 30,
+        "MEAN_OIL_LOSS_PERCENT": 0.858193,
+        "SD_OIL_LOSS_PERCENT": 0.337628,
+        "MEAN_CASCADE_SIZE": 0.208933,
+        "MEAN_UNHANDLED_WATER_PERCENT": 0.792082,
+        "MEAN_GCC_FRACTION": 0.785467,
+        "MEAN_CASCADE_DEPTH": 3.466667,
+        "CONVERGENCE_RATE": 1.0
+      },
+      {
+        "TOPOLOGY": "ER",
+        "FAILURE_FRACTION": 0.02,
+        "N": 30,
+        "MEAN_OIL_LOSS_PERCENT": 2.081553,
+        "SD_OIL_LOSS_PERCENT": 0.51112,
+        "MEAN_CASCADE_SIZE": 0.231067,
+        "MEAN_UNHANDLED_WATER_PERCENT": 2.022004,
+        "MEAN_GCC_FRACTION": 0.762533,
+        "MEAN_CASCADE_DEPTH": 4.166667,
+        "CONVERGENCE_RATE": 1.0
+      },
+      {
+        "TOPOLOGY": "ER",
+        "FAILURE_FRACTION": 0.05,
+        "N": 30,
+        "MEAN_OIL_LOSS_PERCENT": 4.598635,
+        "SD_OIL_LOSS_PERCENT": 0.666406,
+        "MEAN_CASCADE_SIZE": 0.280533,
+        "MEAN_UNHANDLED_WATER_PERCENT": 4.787525,
+        "MEAN_GCC_FRACTION": 0.710933,
+        "MEAN_CASCADE_DEPTH": 4.533333,
+        "CONVERGENCE_RATE": 1.0
+      },
+      {
+        "TOPOLOGY": "WS",
+        "FAILURE_FRACTION": 0.01,
+        "N": 30,
+        "MEAN_OIL_LOSS_PERCENT": 0.864903,
+        "SD_OIL_LOSS_PERCENT": 0.351401,
+        "MEAN_CASCADE_SIZE": 0.201067,
+        "MEAN_UNHANDLED_WATER_PERCENT": 0.792082,
+        "MEAN_GCC_FRACTION": 0.798933,
+        "MEAN_CASCADE_DEPTH": 2.833333,
+        "CONVERGENCE_RATE": 1.0
+      },
+      {
+        "TOPOLOGY": "WS",
+        "FAILURE_FRACTION": 0.02,
+        "N": 30,
+        "MEAN_OIL_LOSS_PERCENT": 2.084852,
+        "SD_OIL_LOSS_PERCENT": 0.458964,
+        "MEAN_CASCADE_SIZE": 0.226,
+        "MEAN_UNHANDLED_WATER_PERCENT": 2.022004,
+        "MEAN_GCC_FRACTION": 0.771467,
+        "MEAN_CASCADE_DEPTH": 3.833333,
+        "CONVERGENCE_RATE": 1.0
+      },
+      {
+        "TOPOLOGY": "WS",
+        "FAILURE_FRACTION": 0.05,
+        "N": 30,
+        "MEAN_OIL_LOSS_PERCENT": 4.548562,
+        "SD_OIL_LOSS_PERCENT": 0.663932,
+        "MEAN_CASCADE_SIZE": 0.2712,
+        "MEAN_UNHANDLED_WATER_PERCENT": 4.787525,
+        "MEAN_GCC_FRACTION": 0.726933,
+        "MEAN_CASCADE_DEPTH": 3.966667,
+        "CONVERGENCE_RATE": 1.0
+      }
+    ],
+    "network_size": [
+      {
+        "TOPOLOGY": "BA",
+        "N_PRODUCTION": 500,
+        "N_WATER": 125,
+        "N": 30,
+        "MEAN_OIL_LOSS_PERCENT": 1.60312,
+        "SD_OIL_LOSS_PERCENT": 0.687436,
+        "MEAN_CASCADE_SIZE": 0.224267,
+        "MEAN_UNHANDLED_WATER_PERCENT": 1.599894,
+        "MEAN_GCC_FRACTION": 0.7704,
+        "MEAN_CASCADE_DEPTH": 3.666667,
+        "CONVERGENCE_RATE": 1.0
+      },
+      {
+        "TOPOLOGY": "BA",
+        "N_PRODUCTION": 1000,
+        "N_WATER": 250,
+        "N": 30,
+        "MEAN_OIL_LOSS_PERCENT": 2.075307,
+        "SD_OIL_LOSS_PERCENT": 0.545267,
+        "MEAN_CASCADE_SIZE": 0.2308,
+        "MEAN_UNHANDLED_WATER_PERCENT": 2.022004,
+        "MEAN_GCC_FRACTION": 0.764,
+        "MEAN_CASCADE_DEPTH": 4.033333,
+        "CONVERGENCE_RATE": 1.0
+      },
+      {
+        "TOPOLOGY": "BA",
+        "N_PRODUCTION": 2000,
+        "N_WATER": 500,
+        "N": 30,
+        "MEAN_OIL_LOSS_PERCENT": 1.991618,
+        "SD_OIL_LOSS_PERCENT": 0.321457,
+        "MEAN_CASCADE_SIZE": 0.227133,
+        "MEAN_UNHANDLED_WATER_PERCENT": 2.013558,
+        "MEAN_GCC_FRACTION": 0.768667,
+        "MEAN_CASCADE_DEPTH": 4.433333,
+        "CONVERGENCE_RATE": 1.0
+      },
+      {
+        "TOPOLOGY": "ER",
+        "N_PRODUCTION": 500,
+        "N_WATER": 125,
+        "N": 30,
+        "MEAN_OIL_LOSS_PERCENT": 1.579306,
+        "SD_OIL_LOSS_PERCENT": 0.647466,
+        "MEAN_CASCADE_SIZE": 0.223733,
+        "MEAN_UNHANDLED_WATER_PERCENT": 1.599894,
+        "MEAN_GCC_FRACTION": 0.771467,
+        "MEAN_CASCADE_DEPTH": 3.7,
+        "CONVERGENCE_RATE": 1.0
+      },
+      {
+        "TOPOLOGY": "ER",
+        "N_PRODUCTION": 1000,
+        "N_WATER": 250,
+        "N": 30,
+        "MEAN_OIL_LOSS_PERCENT": 2.081553,
+        "SD_OIL_LOSS_PERCENT": 0.51112,
+        "MEAN_CASCADE_SIZE": 0.231067,
+        "MEAN_UNHANDLED_WATER_PERCENT": 2.022004,
+        "MEAN_GCC_FRACTION": 0.762533,
+        "MEAN_CASCADE_DEPTH": 4.166667,
+        "CONVERGENCE_RATE": 1.0
+      },
+      {
+        "TOPOLOGY": "ER",
+        "N_PRODUCTION": 2000,
+        "N_WATER": 500,
+        "N": 30,
+        "MEAN_OIL_LOSS_PERCENT": 2.05589,
+        "SD_OIL_LOSS_PERCENT": 0.358628,
+        "MEAN_CASCADE_SIZE": 0.223933,
+        "MEAN_UNHANDLED_WATER_PERCENT": 2.013558,
+        "MEAN_GCC_FRACTION": 0.770333,
+        "MEAN_CASCADE_DEPTH": 4.533333,
+        "CONVERGENCE_RATE": 1.0
+      },
+      {
+        "TOPOLOGY": "WS",
+        "N_PRODUCTION": 500,
+        "N_WATER": 125,
+        "N": 30,
+        "MEAN_OIL_LOSS_PERCENT": 1.660454,
+        "SD_OIL_LOSS_PERCENT": 0.678883,
+        "MEAN_CASCADE_SIZE": 0.210133,
+        "MEAN_UNHANDLED_WATER_PERCENT": 1.599894,
+        "MEAN_GCC_FRACTION": 0.788533,
+        "MEAN_CASCADE_DEPTH": 2.833333,
+        "CONVERGENCE_RATE": 1.0
+      },
+      {
+        "TOPOLOGY": "WS",
+        "N_PRODUCTION": 1000,
+        "N_WATER": 250,
+        "N": 30,
+        "MEAN_OIL_LOSS_PERCENT": 2.084852,
+        "SD_OIL_LOSS_PERCENT": 0.458964,
+        "MEAN_CASCADE_SIZE": 0.226,
+        "MEAN_UNHANDLED_WATER_PERCENT": 2.022004,
+        "MEAN_GCC_FRACTION": 0.771467,
+        "MEAN_CASCADE_DEPTH": 3.833333,
+        "CONVERGENCE_RATE": 1.0
+      },
+      {
+        "TOPOLOGY": "WS",
+        "N_PRODUCTION": 2000,
+        "N_WATER": 500,
+        "N": 30,
+        "MEAN_OIL_LOSS_PERCENT": 2.066794,
+        "SD_OIL_LOSS_PERCENT": 0.320627,
+        "MEAN_CASCADE_SIZE": 0.2162,
+        "MEAN_UNHANDLED_WATER_PERCENT": 2.013558,
+        "MEAN_GCC_FRACTION": 0.783267,
+        "MEAN_CASCADE_DEPTH": 4.6,
+        "CONVERGENCE_RATE": 1.0
+      }
+    ],
+    "average_degree": [
+      {
+        "TOPOLOGY": "BA",
+        "AVG_DEGREE": 4,
+        "N": 30,
+        "MEAN_OIL_LOSS_PERCENT": 2.066525,
+        "SD_OIL_LOSS_PERCENT": 0.530331,
+        "MEAN_CASCADE_SIZE": 0.221867,
+        "MEAN_UNHANDLED_WATER_PERCENT": 2.022004,
+        "MEAN_GCC_FRACTION": 0.748,
+        "MEAN_CASCADE_DEPTH": 3.8,
+        "CONVERGENCE_RATE": 1.0
+      },
+      {
+        "TOPOLOGY": "BA",
+        "AVG_DEGREE": 6,
+        "N": 30,
+        "MEAN_OIL_LOSS_PERCENT": 2.075307,
+        "SD_OIL_LOSS_PERCENT": 0.545267,
+        "MEAN_CASCADE_SIZE": 0.2308,
+        "MEAN_UNHANDLED_WATER_PERCENT": 2.022004,
+        "MEAN_GCC_FRACTION": 0.764,
+        "MEAN_CASCADE_DEPTH": 4.033333,
+        "CONVERGENCE_RATE": 1.0
+      },
+      {
+        "TOPOLOGY": "BA",
+        "AVG_DEGREE": 8,
+        "N": 30,
+        "MEAN_OIL_LOSS_PERCENT": 2.130916,
+        "SD_OIL_LOSS_PERCENT": 0.462173,
+        "MEAN_CASCADE_SIZE": 0.242933,
+        "MEAN_UNHANDLED_WATER_PERCENT": 2.022004,
+        "MEAN_GCC_FRACTION": 0.755733,
+        "MEAN_CASCADE_DEPTH": 4.866667,
+        "CONVERGENCE_RATE": 1.0
+      },
+      {
+        "TOPOLOGY": "ER",
+        "AVG_DEGREE": 4,
+        "N": 30,
+        "MEAN_OIL_LOSS_PERCENT": 2.110205,
+        "SD_OIL_LOSS_PERCENT": 0.525144,
+        "MEAN_CASCADE_SIZE": 0.218533,
+        "MEAN_UNHANDLED_WATER_PERCENT": 2.022004,
+        "MEAN_GCC_FRACTION": 0.758,
+        "MEAN_CASCADE_DEPTH": 3.566667,
+        "CONVERGENCE_RATE": 1.0
+      },
+      {
+        "TOPOLOGY": "ER",
+        "AVG_DEGREE": 6,
+        "N": 30,
+        "MEAN_OIL_LOSS_PERCENT": 2.081553,
+        "SD_OIL_LOSS_PERCENT": 0.51112,
+        "MEAN_CASCADE_SIZE": 0.231067,
+        "MEAN_UNHANDLED_WATER_PERCENT": 2.022004,
+        "MEAN_GCC_FRACTION": 0.762533,
+        "MEAN_CASCADE_DEPTH": 4.166667,
+        "CONVERGENCE_RATE": 1.0
+      },
+      {
+        "TOPOLOGY": "ER",
+        "AVG_DEGREE": 8,
+        "N": 30,
+        "MEAN_OIL_LOSS_PERCENT": 2.142273,
+        "SD_OIL_LOSS_PERCENT": 0.555253,
+        "MEAN_CASCADE_SIZE": 0.238,
+        "MEAN_UNHANDLED_WATER_PERCENT": 2.022004,
+        "MEAN_GCC_FRACTION": 0.760933,
+        "MEAN_CASCADE_DEPTH": 4.3,
+        "CONVERGENCE_RATE": 1.0
+      },
+      {
+        "TOPOLOGY": "WS",
+        "AVG_DEGREE": 4,
+        "N": 30,
+        "MEAN_OIL_LOSS_PERCENT": 2.132442,
+        "SD_OIL_LOSS_PERCENT": 0.444784,
+        "MEAN_CASCADE_SIZE": 0.218267,
+        "MEAN_UNHANDLED_WATER_PERCENT": 2.022004,
+        "MEAN_GCC_FRACTION": 0.755867,
+        "MEAN_CASCADE_DEPTH": 3.666667,
+        "CONVERGENCE_RATE": 1.0
+      },
+      {
+        "TOPOLOGY": "WS",
+        "AVG_DEGREE": 6,
+        "N": 30,
+        "MEAN_OIL_LOSS_PERCENT": 2.084852,
+        "SD_OIL_LOSS_PERCENT": 0.458964,
+        "MEAN_CASCADE_SIZE": 0.226,
+        "MEAN_UNHANDLED_WATER_PERCENT": 2.022004,
+        "MEAN_GCC_FRACTION": 0.771467,
+        "MEAN_CASCADE_DEPTH": 3.833333,
+        "CONVERGENCE_RATE": 1.0
+      },
+      {
+        "TOPOLOGY": "WS",
+        "AVG_DEGREE": 8,
+        "N": 30,
+        "MEAN_OIL_LOSS_PERCENT": 2.101241,
+        "SD_OIL_LOSS_PERCENT": 0.393868,
+        "MEAN_CASCADE_SIZE": 0.233867,
+        "MEAN_UNHANDLED_WATER_PERCENT": 2.022004,
+        "MEAN_GCC_FRACTION": 0.766133,
+        "MEAN_CASCADE_DEPTH": 3.933333,
+        "CONVERGENCE_RATE": 1.0
+      }
+    ],
+    "rerouting": [
+      {
+        "TOPOLOGY": "BA",
+        "REROUTING_R": 0.0,
+        "N": 30,
+        "MEAN_OIL_LOSS_PERCENT": 2.084665,
+        "SD_OIL_LOSS_PERCENT": 0.616414,
+        "MEAN_CASCADE_SIZE": 0.195067,
+        "MEAN_UNHANDLED_WATER_PERCENT": 2.022004,
+        "MEAN_GCC_FRACTION": 0.8028,
+        "MEAN_CASCADE_DEPTH": 1.066667,
+        "CONVERGENCE_RATE": 1.0
+      },
+      {
+        "TOPOLOGY": "BA",
+        "REROUTING_R": 0.25,
+        "N": 30,
+        "MEAN_OIL_LOSS_PERCENT": 2.076012,
+        "SD_OIL_LOSS_PERCENT": 0.564868,
+        "MEAN_CASCADE_SIZE": 0.230133,
+        "MEAN_UNHANDLED_WATER_PERCENT": 2.022004,
+        "MEAN_GCC_FRACTION": 0.7652,
+        "MEAN_CASCADE_DEPTH": 4.166667,
+        "CONVERGENCE_RATE": 1.0
+      },
+      {
+        "TOPOLOGY": "BA",
+        "REROUTING_R": 0.5,
+        "N": 30,
+        "MEAN_OIL_LOSS_PERCENT": 2.075307,
+        "SD_OIL_LOSS_PERCENT": 0.545267,
+        "MEAN_CASCADE_SIZE": 0.2308,
+        "MEAN_UNHANDLED_WATER_PERCENT": 2.022004,
+        "MEAN_GCC_FRACTION": 0.764,
+        "MEAN_CASCADE_DEPTH": 4.033333,
+        "CONVERGENCE_RATE": 1.0
+      },
+      {
+        "TOPOLOGY": "BA",
+        "REROUTING_R": 0.75,
+        "N": 30,
+        "MEAN_OIL_LOSS_PERCENT": 2.043207,
+        "SD_OIL_LOSS_PERCENT": 0.530072,
+        "MEAN_CASCADE_SIZE": 0.236533,
+        "MEAN_UNHANDLED_WATER_PERCENT": 2.022004,
+        "MEAN_GCC_FRACTION": 0.758133,
+        "MEAN_CASCADE_DEPTH": 4.033333,
+        "CONVERGENCE_RATE": 1.0
+      },
+      {
+        "TOPOLOGY": "BA",
+        "REROUTING_R": 1.0,
+        "N": 30,
+        "MEAN_OIL_LOSS_PERCENT": 2.060776,
+        "SD_OIL_LOSS_PERCENT": 0.54971,
+        "MEAN_CASCADE_SIZE": 0.245333,
+        "MEAN_UNHANDLED_WATER_PERCENT": 2.022004,
+        "MEAN_GCC_FRACTION": 0.7488,
+        "MEAN_CASCADE_DEPTH": 3.966667,
+        "CONVERGENCE_RATE": 1.0
+      },
+      {
+        "TOPOLOGY": "ER",
+        "REROUTING_R": 0.0,
+        "N": 30,
+        "MEAN_OIL_LOSS_PERCENT": 2.084665,
+        "SD_OIL_LOSS_PERCENT": 0.616414,
+        "MEAN_CASCADE_SIZE": 0.195067,
+        "MEAN_UNHANDLED_WATER_PERCENT": 2.022004,
+        "MEAN_GCC_FRACTION": 0.8004,
+        "MEAN_CASCADE_DEPTH": 1.066667,
+        "CONVERGENCE_RATE": 1.0
+      },
+      {
+        "TOPOLOGY": "ER",
+        "REROUTING_R": 0.25,
+        "N": 30,
+        "MEAN_OIL_LOSS_PERCENT": 2.078939,
+        "SD_OIL_LOSS_PERCENT": 0.54194,
+        "MEAN_CASCADE_SIZE": 0.228,
+        "MEAN_UNHANDLED_WATER_PERCENT": 2.022004,
+        "MEAN_GCC_FRACTION": 0.766,
+        "MEAN_CASCADE_DEPTH": 4.933333,
+        "CONVERGENCE_RATE": 1.0
+      },
+      {
+        "TOPOLOGY": "ER",
+        "REROUTING_R": 0.5,
+        "N": 30,
+        "MEAN_OIL_LOSS_PERCENT": 2.081553,
+        "SD_OIL_LOSS_PERCENT": 0.51112,
+        "MEAN_CASCADE_SIZE": 0.231067,
+        "MEAN_UNHANDLED_WATER_PERCENT": 2.022004,
+        "MEAN_GCC_FRACTION": 0.762533,
+        "MEAN_CASCADE_DEPTH": 4.166667,
+        "CONVERGENCE_RATE": 1.0
+      },
+      {
+        "TOPOLOGY": "ER",
+        "REROUTING_R": 0.75,
+        "N": 30,
+        "MEAN_OIL_LOSS_PERCENT": 2.037746,
+        "SD_OIL_LOSS_PERCENT": 0.438502,
+        "MEAN_CASCADE_SIZE": 0.237467,
+        "MEAN_UNHANDLED_WATER_PERCENT": 2.022004,
+        "MEAN_GCC_FRACTION": 0.756267,
+        "MEAN_CASCADE_DEPTH": 4.0,
+        "CONVERGENCE_RATE": 1.0
+      },
+      {
+        "TOPOLOGY": "ER",
+        "REROUTING_R": 1.0,
+        "N": 30,
+        "MEAN_OIL_LOSS_PERCENT": 2.058255,
+        "SD_OIL_LOSS_PERCENT": 0.473608,
+        "MEAN_CASCADE_SIZE": 0.248267,
+        "MEAN_UNHANDLED_WATER_PERCENT": 2.022004,
+        "MEAN_GCC_FRACTION": 0.744933,
+        "MEAN_CASCADE_DEPTH": 4.033333,
+        "CONVERGENCE_RATE": 1.0
+      },
+      {
+        "TOPOLOGY": "WS",
+        "REROUTING_R": 0.0,
+        "N": 30,
+        "MEAN_OIL_LOSS_PERCENT": 2.084665,
+        "SD_OIL_LOSS_PERCENT": 0.616414,
+        "MEAN_CASCADE_SIZE": 0.195067,
+        "MEAN_UNHANDLED_WATER_PERCENT": 2.022004,
+        "MEAN_GCC_FRACTION": 0.804933,
+        "MEAN_CASCADE_DEPTH": 1.066667,
+        "CONVERGENCE_RATE": 1.0
+      },
+      {
+        "TOPOLOGY": "WS",
+        "REROUTING_R": 0.25,
+        "N": 30,
+        "MEAN_OIL_LOSS_PERCENT": 2.082827,
+        "SD_OIL_LOSS_PERCENT": 0.507358,
+        "MEAN_CASCADE_SIZE": 0.222533,
+        "MEAN_UNHANDLED_WATER_PERCENT": 2.022004,
+        "MEAN_GCC_FRACTION": 0.774933,
+        "MEAN_CASCADE_DEPTH": 3.866667,
+        "CONVERGENCE_RATE": 1.0
+      },
+      {
+        "TOPOLOGY": "WS",
+        "REROUTING_R": 0.5,
+        "N": 30,
+        "MEAN_OIL_LOSS_PERCENT": 2.084852,
+        "SD_OIL_LOSS_PERCENT": 0.458964,
+        "MEAN_CASCADE_SIZE": 0.226,
+        "MEAN_UNHANDLED_WATER_PERCENT": 2.022004,
+        "MEAN_GCC_FRACTION": 0.771467,
+        "MEAN_CASCADE_DEPTH": 3.833333,
+        "CONVERGENCE_RATE": 1.0
+      },
+      {
+        "TOPOLOGY": "WS",
+        "REROUTING_R": 0.75,
+        "N": 30,
+        "MEAN_OIL_LOSS_PERCENT": 2.098285,
+        "SD_OIL_LOSS_PERCENT": 0.444841,
+        "MEAN_CASCADE_SIZE": 0.236,
+        "MEAN_UNHANDLED_WATER_PERCENT": 2.022004,
+        "MEAN_GCC_FRACTION": 0.763467,
+        "MEAN_CASCADE_DEPTH": 3.633333,
+        "CONVERGENCE_RATE": 1.0
+      },
+      {
+        "TOPOLOGY": "WS",
+        "REROUTING_R": 1.0,
+        "N": 30,
+        "MEAN_OIL_LOSS_PERCENT": 2.090266,
+        "SD_OIL_LOSS_PERCENT": 0.469267,
+        "MEAN_CASCADE_SIZE": 0.248267,
+        "MEAN_UNHANDLED_WATER_PERCENT": 2.022004,
+        "MEAN_GCC_FRACTION": 0.7508,
+        "MEAN_CASCADE_DEPTH": 3.866667,
+        "CONVERGENCE_RATE": 1.0
+      }
+    ],
+    "effect_ranges": [
+      {
+        "SENSITIVITY_FACTOR": "Initial disruption",
+        "TOPOLOGY": "BA",
+        "OIL_LOSS_RANGE_PP": 3.813917,
+        "CASCADE_SIZE_RANGE": 0.071733,
+        "UNHANDLED_WATER_RANGE_PP": 3.995443
+      },
+      {
+        "SENSITIVITY_FACTOR": "Initial disruption",
+        "TOPOLOGY": "ER",
+        "OIL_LOSS_RANGE_PP": 3.740442,
+        "CASCADE_SIZE_RANGE": 0.0716,
+        "UNHANDLED_WATER_RANGE_PP": 3.995443
+      },
+      {
+        "SENSITIVITY_FACTOR": "Initial disruption",
+        "TOPOLOGY": "WS",
+        "OIL_LOSS_RANGE_PP": 3.683658,
+        "CASCADE_SIZE_RANGE": 0.070133,
+        "UNHANDLED_WATER_RANGE_PP": 3.995443
+      },
+      {
+        "SENSITIVITY_FACTOR": "Network size",
+        "TOPOLOGY": "BA",
+        "OIL_LOSS_RANGE_PP": 0.472187,
+        "CASCADE_SIZE_RANGE": 0.006533,
+        "UNHANDLED_WATER_RANGE_PP": 0.42211
+      },
+      {
+        "SENSITIVITY_FACTOR": "Network size",
+        "TOPOLOGY": "ER",
+        "OIL_LOSS_RANGE_PP": 0.502247,
+        "CASCADE_SIZE_RANGE": 0.007333,
+        "UNHANDLED_WATER_RANGE_PP": 0.42211
+      },
+      {
+        "SENSITIVITY_FACTOR": "Network size",
+        "TOPOLOGY": "WS",
+        "OIL_LOSS_RANGE_PP": 0.424398,
+        "CASCADE_SIZE_RANGE": 0.015867,
+        "UNHANDLED_WATER_RANGE_PP": 0.42211
+      },
+      {
+        "SENSITIVITY_FACTOR": "Average degree",
+        "TOPOLOGY": "BA",
+        "OIL_LOSS_RANGE_PP": 0.064392,
+        "CASCADE_SIZE_RANGE": 0.021067,
+        "UNHANDLED_WATER_RANGE_PP": 4.440892e-16
+      },
+      {
+        "SENSITIVITY_FACTOR": "Average degree",
+        "TOPOLOGY": "ER",
+        "OIL_LOSS_RANGE_PP": 0.060721,
+        "CASCADE_SIZE_RANGE": 0.019467,
+        "UNHANDLED_WATER_RANGE_PP": 4.440892e-16
+      },
+      {
+        "SENSITIVITY_FACTOR": "Average degree",
+        "TOPOLOGY": "WS",
+        "OIL_LOSS_RANGE_PP": 0.04759,
+        "CASCADE_SIZE_RANGE": 0.0156,
+        "UNHANDLED_WATER_RANGE_PP": 4.440892e-16
+      },
+      {
+        "SENSITIVITY_FACTOR": "Rerouting intensity",
+        "TOPOLOGY": "BA",
+        "OIL_LOSS_RANGE_PP": 0.041457,
+        "CASCADE_SIZE_RANGE": 0.050267,
+        "UNHANDLED_WATER_RANGE_PP": 0.0
+      },
+      {
+        "SENSITIVITY_FACTOR": "Rerouting intensity",
+        "TOPOLOGY": "ER",
+        "OIL_LOSS_RANGE_PP": 0.046919,
+        "CASCADE_SIZE_RANGE": 0.0532,
+        "UNHANDLED_WATER_RANGE_PP": 0.0
+      },
+      {
+        "SENSITIVITY_FACTOR": "Rerouting intensity",
+        "TOPOLOGY": "WS",
+        "OIL_LOSS_RANGE_PP": 0.015458,
+        "CASCADE_SIZE_RANGE": 0.0532,
+        "UNHANDLED_WATER_RANGE_PP": 0.0
+      }
+    ]
+  },
+  "figures": [
+    {
+      "file": "assets/topology_0.png",
+      "title": "ER, BA, and WS topology visualization"
+    },
+    {
+      "file": "assets/topology_stress_fig_0.png",
+      "title": "Topology versus produced-water stress"
+    },
+    {
+      "file": "assets/phase_0.png",
+      "title": "ER water-stress × reserve-capacity phase diagram"
+    },
+    {
+      "file": "assets/phase_1.png",
+      "title": "BA water-stress × reserve-capacity phase diagram"
+    },
+    {
+      "file": "assets/phase_2.png",
+      "title": "WS water-stress × reserve-capacity phase diagram"
+    },
+    {
+      "file": "assets/reroute_0.png",
+      "title": "ER rerouting experiment"
+    },
+    {
+      "file": "assets/reroute_1.png",
+      "title": "BA rerouting experiment"
+    },
+    {
+      "file": "assets/reroute_2.png",
+      "title": "WS rerouting experiment"
+    },
+    {
+      "file": "assets/attack_fig_0.png",
+      "title": "Random versus targeted disruption"
+    },
+    {
+      "file": "assets/suscept_fig_0.png",
+      "title": "Susceptibility and critical transition"
+    }
+  ]
+}

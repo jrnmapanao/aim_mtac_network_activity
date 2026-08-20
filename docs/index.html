@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Interactive WaterCutCascade network-resilience laboratory for produced-water cascading congestion." />
+  <title>WaterCutCascade — Interactive Network Resilience Lab</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand-wrap">
+      <a class="brand" href="#">WaterCutCascade</a>
+      <span class="tag">Interactive Network Resilience Lab</span>
+    </div>
+    <nav class="top-nav" aria-label="Primary navigation">
+      <button class="nav-btn active" data-tab="simulator">Cascade Simulator</button>
+      <button class="nav-btn" data-tab="phase">Phase Lab</button>
+      <button class="nav-btn" data-tab="experiments">Paper Experiments</button>
+      <button class="nav-btn" data-tab="model">Model</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Volve-calibrated network science</p>
+        <h1>Explore capacity-driven critical transitions in interdependent oil–produced-water networks.</h1>
+        <p class="lead">Adjust water stress, reserve capacity, topology, rerouting, and disruption strategy. Watch the synchronous cascade propagate round-by-round, then compare the browser demonstration with the 30-run Monte Carlo results reported in the paper.</p>
+      </div>
+      <div class="hero-finding">
+        <span class="finding-label">Central finding</span>
+        <strong>Capacity determines <em>when</em> the transition occurs; topology influences <em>how</em> congestion propagates around it.</strong>
+        <div class="formula">λ<sub>w</sub><sup>c</sup> ≈ 1 + α</div>
+      </div>
+    </section>
+
+    <div class="notice">
+      <strong>Scientific-use note.</strong> The live browser simulator reproduces the custom synchronous state-transition logic but uses a selectable reduced network and synthetic paired loads calibrated to Volve summary statistics for responsiveness. The <strong>Paper Experiments</strong> tab displays values extracted from the executed notebooks at the full paper scale (1,000 production nodes, 250 water facilities, 30 Monte Carlo repetitions).
+    </div>
+
+    <section id="simulator" class="tab-panel active">
+      <div class="section-heading">
+        <div><p class="eyebrow">Experiment interactively</p><h2>Cascade Simulator</h2></div>
+        <div class="regime-pill" id="regimePill">Critical</div>
+      </div>
+
+      <div class="lab-grid">
+        <aside class="control-panel">
+          <h3>Parameters</h3>
+          <label>Topology
+            <select id="topology"><option>ER</option><option selected>BA</option><option>WS</option></select>
+          </label>
+          <label>Water facilities <span id="nWaterValue">60</span>
+            <input id="nWater" type="range" min="30" max="150" step="10" value="60" />
+          </label>
+          <label>Mean degree <span id="avgDegreeValue">6</span>
+            <input id="avgDegree" type="range" min="4" max="10" step="1" value="6" />
+          </label>
+          <label>Water stress λ<sub>w</sub> <span id="lambdaValue">1.50</span>
+            <input id="lambdaW" type="range" min="0.5" max="3" step="0.1" value="1.5" />
+          </label>
+          <label>Reserve factor α <span id="alphaValue">0.50</span>
+            <input id="alpha" type="range" min="0.1" max="0.9" step="0.1" value="0.5" />
+          </label>
+          <label>Rerouting r <span id="reroutingValue">0.50</span>
+            <input id="reroutingR" type="range" min="0" max="1" step="0.05" value="0.5" />
+          </label>
+          <label>Initial disruption <span id="failureValue">2%</span>
+            <input id="failureFraction" type="range" min="0.01" max="0.10" step="0.01" value="0.02" />
+          </label>
+          <label>Disruption strategy
+            <select id="attack"><option value="random" selected>Random</option><option value="degree">Highest degree</option><option value="betweenness">Highest betweenness</option></select>
+          </label>
+          <label>Random seed
+            <input id="seed" type="number" min="1" max="999999" value="42" />
+          </label>
+          <div class="formula-card">Nominal capacity boundary <strong id="boundaryValue">λ = 1.50</strong></div>
+          <button id="runBtn" class="primary-btn">Run cascade</button>
+        </aside>
+
+        <div class="visual-panel">
+          <div class="metrics-grid" id="metricsGrid"></div>
+          <div class="network-toolbar">
+            <div>
+              <button id="prevRound" class="icon-btn" aria-label="Previous round">◀</button>
+              <button id="playRounds" class="icon-btn">Play</button>
+              <button id="nextRound" class="icon-btn" aria-label="Next round">▶</button>
+            </div>
+            <div class="round-label">Round <strong id="roundNumber">0</strong> / <span id="roundMax">0</span></div>
+          </div>
+          <div class="network-stage">
+            <svg id="networkSvg" role="img" aria-label="Interactive water-handling network"></svg>
+            <div class="legend">
+              <span><i class="dot active-dot"></i>Active</span>
+              <span><i class="dot cap-dot"></i>At capacity</span>
+              <span><i class="dot overload-dot"></i>Overloaded</span>
+              <span><i class="dot fail-dot"></i>Failed</span>
+              <span><i class="flow-line"></i>Water transfer</span>
+            </div>
+          </div>
+          <div class="detail-row">
+            <div class="round-card"><span>Round event</span><p id="roundNote">Run the simulator to begin.</p></div>
+            <div class="round-card"><span>Selected facility</span><p id="nodeDetail">Click a node to inspect load, capacity, utilization, and state.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="phase" class="tab-panel">
+      <div class="section-heading">
+        <div><p class="eyebrow">Explore nonlinear regimes</p><h2>Phase Transition Lab</h2></div>
+      </div>
+      <div class="phase-controls card-row">
+        <label>Topology <select id="phaseTopology"><option>ER</option><option selected>BA</option><option>WS</option></select></label>
+        <label>Demo water facilities <select id="phaseSize"><option>30</option><option selected>50</option><option>70</option></select></label>
+        <label>Replications / cell <select id="phaseReps"><option>2</option><option selected>3</option><option>5</option></select></label>
+        <button id="runPhaseBtn" class="primary-btn">Generate interactive phase map</button>
+      </div>
+      <p id="phaseStatus" class="status-text">The map runs a reduced-scale Monte Carlo grid in your browser using the same cascade logic.</p>
+      <div class="two-col">
+        <article class="panel-card">
+          <h3>Oil-production loss phase map</h3>
+          <p>Rows vary reserve capacity α; columns vary produced-water stress λ<sub>w</sub>. Click a cell to load that scenario into the Cascade Simulator.</p>
+          <div id="phaseHeatmap" class="heatmap-wrap"></div>
+        </article>
+        <article class="panel-card">
+          <h3>Susceptibility at α = 0.5</h3>
+          <p>χ = N<sub>W</sub> Var(S) highlights the region with the greatest run-to-run fluctuation in cascade size.</p>
+          <svg id="phaseSusceptibility" class="chart-svg" role="img" aria-label="Susceptibility chart"></svg>
+          <div id="phasePeak" class="callout">Run the phase map to estimate the demo critical point.</div>
+        </article>
+      </div>
+      <article class="panel-card transition-strip">
+        <div><span>Stable</span><strong>λ<sub>w</sub> &lt; 1 + α</strong><small>spare capacity remains</small></div>
+        <div><span>Critical</span><strong>λ<sub>w</sub> ≈ 1 + α</strong><small>maximum sensitivity to perturbations</small></div>
+        <div><span>Cascading</span><strong>λ<sub>w</sub> &gt; 1 + α</strong><small>widespread capacity saturation</small></div>
+      </article>
+    </section>
+
+    <section id="experiments" class="tab-panel">
+      <div class="section-heading">
+        <div><p class="eyebrow">Executed notebook results</p><h2>Paper Experiments</h2></div>
+        <span class="paper-badge">30 Monte Carlo runs / configuration</span>
+      </div>
+      <div id="paperSummary" class="metrics-grid paper-metrics"></div>
+      <div class="two-col">
+        <article class="panel-card"><h3>Experiment 1 — Topology vs water stress</h3><p>Mean oil-production loss at α=0.5, r=0.5, f<sub>0</sub>=0.02.</p><svg id="paperOilLoss" class="chart-svg"></svg></article>
+        <article class="panel-card"><h3>Critical transition</h3><p>Refined susceptibility peaks from the full simulations.</p><div id="criticalTable"></div></article>
+        <article class="panel-card"><h3>Rerouting sensitivity near λ<sub>w</sub>=1.5</h3><p>Oil loss changes little near criticality, while structural involvement increases with r.</p><svg id="paperRerouting" class="chart-svg"></svg></article>
+        <article class="panel-card"><h3>Initial-disruption sensitivity</h3><p>The largest tested operational sensitivity is the initial disruption fraction.</p><svg id="paperShock" class="chart-svg"></svg></article>
+      </div>
+      <article class="panel-card">
+        <h3>Network construction</h3>
+        <p>The paper holds size and density approximately constant while creating strong contrasts in maximum degree, clustering, and path structure.</p>
+        <div id="networkMetricsTable"></div>
+      </article>
+      <div class="two-col">
+        <article class="panel-card"><h3>Targeted attack — BA network</h3><p>Centrality-targeted disruptions enlarge structural damage but do not increase oil loss relative to random disruption.</p><div id="attackTable"></div></article>
+        <article class="panel-card"><h3>Statistical conclusions</h3><div id="statsConclusions" class="finding-list"></div></article>
+      </div>
+      <article class="panel-card">
+        <h3>Notebook figures</h3>
+        <p>Static figures below are the saved visualization outputs associated with the paper. The interactive labs above are complementary browser demonstrations.</p>
+        <div id="figureGallery" class="gallery"></div>
+      </article>
+    </section>
+
+    <section id="model" class="tab-panel">
+      <div class="section-heading"><div><p class="eyebrow">Custom state-transition engine</p><h2>Model and Research Integrity</h2></div></div>
+      <div class="two-col">
+        <article class="panel-card">
+          <h3>Core equations</h3>
+          <div class="equation-list">
+            <div><span>Baseline facility load</span><code>Lⱼ⁰ = Σᵢ:d(i)=j qᵂᵢ⁰</code></div>
+            <div><span>Capacity</span><code>Cⱼ = (1 + α)Lⱼ⁰</code></div>
+            <div><span>Water stress</span><code>qᵂᵢ(λ) = λ qᵂᵢ⁰</code></div>
+            <div><span>Overload displacement</span><code>Dⱼ = max(Lⱼ − Cⱼ, 0)</code></div>
+            <div><span>Spare capacity</span><code>Sₖ = max(Cₖ − Lₖʳᵉᵗ, 0)</code></div>
+            <div><span>Routing weight</span><code>Rⱼₖ = Sₖ / Σℓ∈N(j) Sℓ</code></div>
+            <div><span>Oil loss</span><code>Pₗₒₛₛ = 1 − Σqᵒᶠ / Σqᵒ⁰</code></div>
+            <div><span>Susceptibility-like statistic</span><code>χ = N_W Var(S)</code></div>
+          </div>
+        </article>
+        <article class="panel-card">
+          <h3>Facility transition states</h3>
+          <div class="state-flow">
+            <div class="state-box state-a">A<br><small>Active / spare</small></div><div class="arrow">⇄</div>
+            <div class="state-box state-c">C<br><small>At capacity</small></div><div class="arrow">⇄</div>
+            <div class="state-box state-o">O<br><small>Overloaded</small></div>
+            <div class="state-break">External disruption ↓</div>
+            <div class="state-box state-f">F<br><small>Failed / unavailable</small></div>
+          </div>
+          <p class="small-note">Endogenous overload is a congestion state, not permanent equipment destruction. Failed facilities remain absorbing during a realization.</p>
+        </article>
+      </div>
+      <article class="panel-card">
+        <h3>Synchronous cascade loop</h3>
+        <ol class="loop-list">
+          <li>Apply water stress and evaluate all facility loads from the same round state.</li>
+          <li>Failed facilities displace their full current load; overloaded active facilities retain capacity and shed only excess.</li>
+          <li>Compute neighbor spare capacity and reroute fraction r using spare-capacity weights.</li>
+          <li>Record (1−r) and unroutable water as unhandled.</li>
+          <li>Apply all transfers simultaneously, allowing multiple senders to overload the same receiver.</li>
+          <li>Repeat until no displacement remains or T<sub>max</sub>=100.</li>
+          <li>Preserve source identity and map final handled-water fraction to stylized oil-production curtailment.</li>
+        </ol>
+      </article>
+      <div class="two-col">
+        <article class="panel-card"><h3>What the model supports</h3><ul><li>Capacity-congestion cascades and nonlinear critical transitions.</li><li>Controlled ER/BA/WS structural comparisons.</li><li>Random and centrality-targeted disruptions.</li><li>Source-aware cross-layer oil-production consequences.</li><li>Monte Carlo susceptibility and sensitivity analysis.</li></ul></article>
+        <article class="panel-card"><h3>What it does not claim</h3><ul><li>It does not reconstruct the real Volve infrastructure.</li><li>It is not a hydraulic, reservoir, or multiphase-flow simulator.</li><li>GCC removal is a functional structural proxy, not physical destruction.</li><li>The browser demo is not a substitute for the paper-scale notebooks.</li></ul></article>
+      </div>
+      <article class="panel-card integrity"><h3>AI Usage and Research Integrity</h3><p>Generative AI assisted with code prototyping, notation checks, debugging, analysis planning, and manuscript editing. Scientific decisions and numerical claims were retained only after direct code execution, mass-balance and convergence checks, sensitivity analysis, and statistical testing. Unsupported hypotheses—including a topology-dependent shift in the critical threshold and the proposed production-loss rerouting paradox—are explicitly reported as unsupported. The author remains responsible for the mathematical formulation, implementation, results, citations, and scientific conclusions.</p></article>
+    </section>
+  </main>
+
+  <footer>
+    <strong>WaterCutCascade</strong> · Interactive companion to the NeurIPS-style network-science paper · Five-notebook reproducible workflow in the repository
+  </footer>
+
+  <script src="simulation-engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
