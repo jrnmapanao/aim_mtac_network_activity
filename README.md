@@ -1,6 +1,6 @@
 # WaterCutCascade
 
-**Volve-Calibrated Capacity-Driven Critical Transitions and Cascading Production Curtailment in Interdependent Oil–Produced-Water Networks**
+**Capacity-Driven Critical Transitions and Cascading Production Curtailment in Interdependent Oil–Produced-Water Networks**
 
 WaterCutCascade is a computational network-science study of how produced-water stress, reserve handling capacity, network topology, disruption, and rerouting interact to create cascading congestion and oil-production curtailment.
 
