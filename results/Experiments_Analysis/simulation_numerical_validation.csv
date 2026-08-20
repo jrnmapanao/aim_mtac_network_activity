@@ -1,0 +1,8 @@
+CHECK,VALUE,PASSED
+Final mass balance,2.9802322387695312e-08,True
+Round mass balance,2.9802322387695312e-08,True
+All runs converged,0.9998263888888889,False
+"OIL_LOSS_FRACTION in [0,1]",,False
+"UNHANDLED_WATER_FRACTION in [0,1]",,True
+"CASCADE_SIZE in [0,1]",,True
+"GCC_FRACTION in [0,1]",,True

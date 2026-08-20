@@ -1,0 +1,67 @@
+{
+  "quick_mode": false,
+  "mc_reps": 30,
+  "n_production": 1000,
+  "n_water": 250,
+  "target_average_degree": 6,
+  "default_alpha": 0.5,
+  "default_rerouting_r": 0.5,
+  "default_failure_fraction": 0.02,
+  "coarse_lambdas": [
+    0.5,
+    1.0,
+    1.5,
+    2.0,
+    2.5,
+    3.0
+  ],
+  "phase_alphas": [
+    0.1,
+    0.3,
+    0.5,
+    0.7,
+    0.9
+  ],
+  "rerouting_values": [
+    0.0,
+    0.5,
+    1.0
+  ],
+  "attack_strategies": [
+    "random",
+    "degree",
+    "betweenness"
+  ],
+  "attack_lambda": 1.5,
+  "refined_lambdas": {
+    "BA": [
+      1.2,
+      1.3,
+      1.4,
+      1.5,
+      1.6,
+      1.7,
+      1.8
+    ],
+    "ER": [
+      1.2,
+      1.3,
+      1.4,
+      1.5,
+      1.6,
+      1.7,
+      1.8
+    ],
+    "WS": [
+      1.2,
+      1.3,
+      1.4,
+      1.5,
+      1.6,
+      1.7,
+      1.8
+    ]
+  },
+  "results_directory": "results/Experiments_Analysis",
+  "figure_directory": "results/Experiments_Analysis/figures"
+}

@@ -1,0 +1,17 @@
+{
+  "critical_thresholds": {
+    "BA": 1.5,
+    "ER": 1.5,
+    "WS": 1.5
+  },
+  "primary_alpha": 0.5,
+  "analytical_capacity_boundary": "lambda_w approximately 1 + alpha",
+  "topology_effect_on_mean_oil_loss_supported": false,
+  "rerouting_paradox_supported": false,
+  "interpretation": {
+    "stable": "low stress below the susceptibility peak; minimal secondary overload and low production loss",
+    "critical": "susceptibility peak with rapidly increasing cascade involvement",
+    "cascading": "post-critical stress with widespread cascade involvement and substantial production loss"
+  },
+  "important_warning": "The observed critical boundary is strongly influenced by C_j=(1+alpha)L0_j and uniform L_j(lambda)=lambda*L0_j."
+}
